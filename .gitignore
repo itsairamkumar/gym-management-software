@@ -1,0 +1,7 @@
+# Keep the local Google Apps Script backend source out of the public frontend repository.
+Code.gs
+
+# Common local/system files
+.DS_Store
+Thumbs.db
+*.log

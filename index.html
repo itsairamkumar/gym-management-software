@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IronPulse.ai — Executive Gym OS &amp; Athlete Biometric Platform</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- ========================================================================
+       REDESIGNED FULL-STACK AUTHENTICATION EXPERIENCE BY SAIRAM
+       ======================================================================== -->
+  <section id="login" class="auth-stage" aria-label="Authentication Portal">
+    <div class="auth-frame">
+
+      <!-- LEFT STUDIO BIOMETRIC & FITNESS SHOWCASE -->
+      <aside class="auth-showcase" aria-label="Platform capabilities showcase">
+        <img
+          src="assets/auth-athlete.jpg"
+          alt="Focused athlete in minimalist black performance attire inside an architectural gym studio"
+          class="auth-hero-img"
+          width="900"
+          height="1200"
+          fetchpriority="high"
+        >
+        <div class="auth-hero-scrim" aria-hidden="true"></div>
+
+        <!-- Biometric Concentric Target Rings Overlay -->
+        <div class="auth-bio-overlay" aria-hidden="true">
+          <span class="bio-node bio-node-1"><i></i></span>
+          <span class="bio-node bio-node-2"><i></i></span>
+          <span class="bio-line"></span>
+        </div>
+
+        <!-- Top Brand & Cloud Sheets API Configuration -->
+        <div class="auth-showcase-top">
+          <div class="serene-brand light">
+            <span class="serene-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3C10.2 6.4 9.5 9.4 12 13.5C14.5 9.4 13.8 6.4 12 3Z"/>
+                <path d="M5.2 8.2C5.9 11.8 7.8 14.3 11.4 15.2C9.8 11.6 7.9 9.3 5.2 8.2Z" opacity="0.82"/>
+                <path d="M18.8 8.2C16.1 9.3 14.2 11.6 12.6 15.2C16.2 14.3 18.1 11.8 18.8 8.2Z" opacity="0.82"/>
+                <rect x="7" y="17.2" width="10" height="1.7" rx="0.85"/>
+              </svg>
+            </span>
+            <span class="serene-wordmark"><strong id="login-gym">ironpulse</strong><em>.ai</em></span>
+          </div>
+
+          <details id="cfg" class="api-cfg">
+            <summary>
+              <span class="cfg-dot" aria-hidden="true"></span>
+              <span>Cloud API</span>
+              <em id="cfg-badge">Connected</em>
+            </summary>
+            <div class="api-cfg-pop">
+              <label class="field-lbl" for="api-url">Google Apps Script Web App URL</label>
+              <input id="api-url" name="api_url" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+              <div class="api-cfg-actions">
+                <button type="button" class="btn sm" id="save-url">Save Endpoint</button>
+                <button type="button" class="btn sm soft" id="init-db">Initialize DB</button>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Floating Frosted Mesh Insight Card + Mini Obsidian Telemetry Dock -->
+        <div class="auth-showcase-bottom">
+          <div class="auth-float-insight">
+            <div class="afi-head">
+              <span class="afi-badge">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/></svg>
+                Performance Intelligence
+              </span>
+              <span class="afi-live">Live Sync</span>
+            </div>
+            <h2>Precision club control meets calm athlete telemetry.</h2>
+            <p>Instant QR gate check-ins, automated renewal radar, 80mm thermal receipts, and a biometric self-service Fitness Lab.</p>
+          </div>
+
+          <div class="auth-obsidian-strip" aria-label="Platform highlights">
+            <div class="aos-item">
+              <span class="aos-val">&lt;30<small>ms</small></span>
+              <span class="aos-lbl">SWR Cache &amp; Queue</span>
+            </div>
+            <div class="aos-divider" aria-hidden="true"></div>
+            <div class="aos-item">
+              <span class="aos-val">94<small>%</small></span>
+              <span class="aos-lbl">Athlete Readiness</span>
+            </div>
+            <div class="aos-divider" aria-hidden="true"></div>
+            <div class="aos-item">
+              <span class="aos-val">QR<small>+80mm</small></span>
+              <span class="aos-lbl">Passes &amp; Thermal</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT ARCHITECTURAL AUTHENTICATION WORKSPACE -->
+      <div class="auth-panel">
+        <!-- Mobile Brand Bar (visible when left showcase collapses on compact screens) -->
+        <div class="auth-mobile-top">
+          <div class="serene-brand">
+            <span class="serene-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3C10.2 6.4 9.5 9.4 12 13.5C14.5 9.4 13.8 6.4 12 3Z"/>
+                <path d="M5.2 8.2C5.9 11.8 7.8 14.3 11.4 15.2C9.8 11.6 7.9 9.3 5.2 8.2Z" opacity="0.82"/>
+                <path d="M18.8 8.2C16.1 9.3 14.2 11.6 12.6 15.2C16.2 14.3 18.1 11.8 18.8 8.2Z" opacity="0.82"/>
+                <rect x="7" y="17.2" width="10" height="1.7" rx="0.85"/>
+              </svg>
+            </span>
+            <span class="serene-wordmark"><strong class="js-brand-short">ironpulse</strong><em>.ai</em></span>
+          </div>
+          <span class="mobile-api-pill" id="mobile-api-status">Cloud Ready</span>
+        </div>
+
+        <!-- Top Segmented Pill Switcher (Sign In / Sign Up) -->
+        <div class="auth-nav-row" id="auth-tabs-wrap">
+          <div class="auth-pill-tabs" id="auth-tabs" role="tablist" aria-label="Authentication mode">
+            <button type="button" role="tab" aria-selected="true" class="auth-tab active" data-auth-go="signin">Sign In</button>
+            <button type="button" role="tab" aria-selected="false" class="auth-tab" data-auth-go="signup">Create Account</button>
+          </div>
+        </div>
+
+        <!-- ==================== SCREEN 1: SIGN IN ==================== -->
+        <div class="auth-screen" id="auth-screen-signin" data-screen="signin">
+          <header class="auth-header">
+            <h1 id="signin-heading">Welcome back</h1>
+            <p>Sign in with your workspace role, username, or linked Member ID.</p>
+          </header>
+
+          <!-- 1-Tap Demo Role Quick-Select Pills -->
+          <div class="role-quick-bar">
+            <span class="rq-title">Quick Demo Access</span>
+            <div class="chips" id="role-chips" role="group" aria-label="Quick demo roles">
+              <button type="button" data-u="admin" data-p="1234">
+                <strong>Admin</strong><small>1234</small>
+              </button>
+              <button type="button" data-u="reception" data-p="2222">
+                <strong>Desk</strong><small>2222</small>
+              </button>
+              <button type="button" data-u="trainer" data-p="3333">
+                <strong>Coach</strong><small>3333</small>
+              </button>
+              <button type="button" data-u="member" data-p="4444">
+                <strong>Athlete</strong><small>4444</small>
+              </button>
+            </div>
+          </div>
+
+          <form id="form-signin" class="auth-form" action="#signin" method="post" aria-labelledby="signin-heading" novalidate>
+            <div class="auth-field">
+              <label class="field-lbl" for="l-user">Username or Member ID</label>
+              <div class="inp-shell">
+                <svg class="inp-lead-ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input
+                  id="l-user"
+                  name="username"
+                  type="text"
+                  autocomplete="username"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="next"
+                  required
+                  placeholder="admin, reception, trainer, or member"
+                >
+              </div>
+            </div>
+
+            <div class="auth-field">
+              <div class="field-lbl-row">
+                <label class="field-lbl" for="l-pin">Security PIN or Password</label>
+                <button type="button" class="auth-inline-link" data-auth-go="forgot">Forgot PIN / password?</button>
+              </div>
+              <div class="inp-shell has-trail">
+                <svg class="inp-lead-ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input
+                  id="l-pin"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  enterkeyhint="done"
+                  minlength="4"
+                  required
+                  placeholder="Enter 4–6 digit PIN or password"
+                >
+                <button type="button" class="pw-toggle-btn" data-toggle-pw="l-pin" aria-pressed="false" aria-label="Show password">
+                  <svg class="ic-eye" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="ic-eye-off hide" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Collapsible Tactile Kiosk PIN Pad -->
+            <details class="keypad-drawer" id="keypad-drawer">
+              <summary>
+                <span class="kp-sum-left">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="7.5" r="1"/><circle cx="8.5" cy="11.5" r="1"/><circle cx="12" cy="11.5" r="1"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="12" cy="15.5" r="1"/></svg>
+                  <span id="pin-status">Touch PIN Keypad</span>
+                </span>
+                <span class="pin-dots" id="pin-dots" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i>
+                </span>
+              </summary>
+              <div class="pad" id="pad" role="group" aria-label="Numeric PIN keypad">
+                <button type="button" data-digit="1">1</button>
+                <button type="button" data-digit="2">2</button>
+                <button type="button" data-digit="3">3</button>
+                <button type="button" data-digit="4">4</button>
+                <button type="button" data-digit="5">5</button>
+                <button type="button" data-digit="6">6</button>
+                <button type="button" data-digit="7">7</button>
+                <button type="button" data-digit="8">8</button>
+                <button type="button" data-digit="9">9</button>
+                <button type="button" class="pad-fn" data-k="clr">CLR</button>
+                <button type="button" data-digit="0">0</button>
+                <button type="button" class="pad-fn" data-k="del" aria-label="Backspace">⌫</button>
+              </div>
+            </details>
+
+            <div class="auth-meta-row">
+              <label class="chk-remember" for="l-remember">
+                <input type="checkbox" id="l-remember" name="remember" checked>
+                <span>Keep session active (8h)</span>
+              </label>
+              <span class="secure-tag">RBAC Guarded</span>
+            </div>
+
+            <button type="submit" class="auth-submit-btn" id="signin">
+              <span>Sign In to Workspace</span>
+              <span class="btn-arrow-circle" aria-hidden="true">↗</span>
+            </button>
+
+            <p class="auth-err" id="login-err" role="alert" aria-live="polite"></p>
+          </form>
+
+          <footer class="auth-switch-foot">
+            <span>New to IronPulse?</span>
+            <button type="button" class="auth-inline-link strong" data-auth-go="signup">Create an athlete or coach account →</button>
+          </footer>
+        </div>
+
+        <!-- ==================== SCREEN 2: SIGN UP ==================== -->
+        <div class="auth-screen" id="auth-screen-signup" data-screen="signup" hidden>
+          <header class="auth-header">
+            <h1 id="signup-heading">Create your account</h1>
+            <p>Start tracking training consistency, PR trophies, and digital QR floor passes.</p>
+          </header>
+
+          <form id="form-signup" class="auth-form" action="#signup" method="post" aria-labelledby="signup-heading" novalidate>
+            <fieldset class="role-choice-set">
+              <legend class="field-lbl">Select profile type</legend>
+              <div class="role-choice-grid">
+                <label class="role-radio-card">
+                  <input type="radio" name="accountType" value="MEMBER" checked>
+                  <span class="rrc-body">
+                    <strong>Athlete / Member</strong>
+                    <small>Digital QR pass &amp; Fitness Lab</small>
+                  </span>
+                </label>
+                <label class="role-radio-card">
+                  <input type="radio" name="accountType" value="TRAINER">
+                  <span class="rrc-body">
+                    <strong>Fitness Coach</strong>
+                    <small>PT splits &amp; athlete roster</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="auth-field">
+              <label class="field-lbl" for="su-name">Full Name</label>
+              <div class="inp-shell">
+                <svg class="inp-lead-ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input id="su-name" name="fullName" type="text" autocomplete="name" enterkeyhint="next" required placeholder="e.g. Aarav Kulkarni">
+              </div>
+            </div>
+
+            <div class="auth-grid-2">
+              <div class="auth-field">
+                <label class="field-lbl" for="su-user">Username</label>
+                <input id="su-user" name="username" type="text" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" minlength="3" enterkeyhint="next" required placeholder="aarav.k">
+              </div>
+              <div class="auth-field">
+                <label class="field-lbl" for="su-phone">Mobile / WhatsApp</label>
+                <input id="su-phone" name="phone" type="tel" autocomplete="tel" enterkeyhint="next" required placeholder="+91 98765 43210">
+              </div>
+            </div>
+
+            <div class="auth-grid-2">
+              <div class="auth-field">
+                <label class="field-lbl" for="su-email">Email Address</label>
+                <input id="su-email" name="email" type="email" autocomplete="email" enterkeyhint="next" required placeholder="aarav@example.com">
+              </div>
+              <div class="auth-field">
+                <label class="field-lbl" for="su-goal">Primary Fitness Focus</label>
+                <select id="su-goal" name="fitnessGoal">
+                  <option value="Strength &amp; Hypertrophy">Strength &amp; Hypertrophy</option>
+                  <option value="Fat Loss &amp; Conditioning">Fat Loss &amp; Conditioning</option>
+                  <option value="Athletic Endurance">Athletic Endurance</option>
+                  <option value="Mobility &amp; Recovery">Mobility &amp; Recovery</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="auth-field">
+              <div class="field-lbl-row">
+                <label class="field-lbl" for="su-pin">Create Security PIN or Password</label>
+                <span class="pw-strength-lbl" id="su-strength-txt">4+ characters</span>
+              </div>
+              <div class="inp-shell has-trail">
+                <svg class="inp-lead-ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input
+                  id="su-pin"
+                  name="pin"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="4"
+                  enterkeyhint="done"
+                  required
+                  aria-describedby="su-strength-txt"
+                  placeholder="Create a 4–6 digit PIN or strong password"
+                >
+                <button type="button" class="pw-toggle-btn" data-toggle-pw="su-pin" aria-pressed="false" aria-label="Show password">
+                  <svg class="ic-eye" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="ic-eye-off hide" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </button>
+              </div>
+              <div class="pw-meter" id="su-strength-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <button type="submit" class="auth-submit-btn" id="signup-submit">
+              <span>Create Account &amp; Launch</span>
+              <span class="btn-arrow-circle" aria-hidden="true">↗</span>
+            </button>
+
+            <p class="auth-err" id="signup-err" role="alert" aria-live="polite"></p>
+          </form>
+
+          <footer class="auth-switch-foot">
+            <span>Already registered?</span>
+            <button type="button" class="auth-inline-link strong" data-auth-go="signin">Sign in to your account →</button>
+          </footer>
+        </div>
+
+        <!-- ==================== SCREEN 3: FORGOT PASSWORD / PIN ==================== -->
+        <div class="auth-screen" id="auth-screen-forgot" data-screen="forgot" hidden>
+          <div class="forgot-top-bar">
+            <button type="button" class="back-pill-btn" data-auth-go="signin">
+              <span aria-hidden="true">←</span>
+              <span>Back to Sign In</span>
+            </button>
+            <span class="step-badge-pill" id="fg-step-badge">Step 1 of 2</span>
+          </div>
+
+          <header class="auth-header">
+            <h1 id="forgot-heading">Reset your access</h1>
+            <p id="forgot-sub">Enter your username, Member ID, or registered email to receive a 6-digit recovery code.</p>
+          </header>
+
+          <form id="form-forgot" class="auth-form" action="#forgot" method="post" aria-labelledby="forgot-heading" novalidate>
+            <!-- Stage 1: Identity Lookup -->
+            <div id="fg-stage-1" class="auth-stage-group">
+              <div class="auth-field">
+                <label class="field-lbl" for="fg-identifier">Username, Member ID, Email, or Phone</label>
+                <div class="inp-shell">
+                  <svg class="inp-lead-ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+                  <input
+                    id="fg-identifier"
+                    name="identifier"
+                    type="text"
+                    autocomplete="username"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="done"
+                    required
+                    placeholder="e.g. member, GYM-1001, or trainer"
+                  >
+                </div>
+              </div>
+
+              <div class="fg-sample-row">
+                <span class="mute">Try demo account:</span>
+                <button type="button" class="mini-pill" data-fg-fill="member">member</button>
+                <button type="button" class="mini-pill" data-fg-fill="GYM-1001">GYM-1001</button>
+                <button type="button" class="mini-pill" data-fg-fill="trainer">trainer</button>
+              </div>
+            </div>
+
+            <!-- Stage 2: Single-Field OTP Verification + New Credentials -->
+            <div id="fg-stage-2" class="auth-stage-group" hidden>
+              <div class="fg-verified-banner" id="fg-verified-banner">
+                <div class="fvb-copy">
+                  <strong id="fg-account-label">Account verified</strong>
+                  <small id="fg-code-hint">Enter the 6-digit verification code below.</small>
+                </div>
+                <button type="button" class="fvb-code-chip" id="fg-autofill-otp" title="Click to fill verification code">
+                  Fill Code
+                </button>
+              </div>
+
+              <div class="auth-field">
+                <label class="field-lbl" for="fg-otp">6-Digit Verification Code</label>
+                <input
+                  id="fg-otp"
+                  name="code"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  pattern="\d{6}"
+                  maxlength="6"
+                  enterkeyhint="next"
+                  class="otp-single-input mono"
+                  placeholder="000000"
+                >
+              </div>
+
+              <div class="auth-field">
+                <label class="field-lbl" for="fg-new-pin">New Security PIN or Password</label>
+                <div class="inp-shell has-trail">
+                  <svg class="inp-lead-ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <input
+                    id="fg-new-pin"
+                    name="newPin"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="4"
+                    enterkeyhint="done"
+                    placeholder="Enter new 4–6 digit PIN or password"
+                  >
+                  <button type="button" class="pw-toggle-btn" data-toggle-pw="fg-new-pin" aria-pressed="false" aria-label="Show password">
+                    <svg class="ic-eye" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="ic-eye-off hide" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="auth-submit-btn" id="forgot-submit">
+              <span id="forgot-submit-txt">Send Verification Code</span>
+              <span class="btn-arrow-circle" aria-hidden="true">↗</span>
+            </button>
+
+            <p class="auth-err" id="forgot-err" role="alert" aria-live="polite"></p>
+          </form>
+
+          <footer class="auth-switch-foot">
+            <span>Remembered your credentials?</span>
+            <button type="button" class="auth-inline-link strong" data-auth-go="signin">Return to Sign In →</button>
+          </footer>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MAIN APPLICATION SHELL (SERENE DUAL-ZONE ARCHITECTURAL DESIGN)
+       ======================================================================== -->
+  <div id="app" class="app-stage hide">
+    <div id="backdrop" aria-hidden="true"></div>
+
+    <!-- SLIDE-OVER NAVIGATION DRAWER (MOBILE & TABLET < 1024px) -->
+    <aside id="sidebar" class="mobile-drawer" aria-label="Mobile Navigation Drawer">
+      <div class="drawer-top">
+        <div class="serene-brand">
+          <span class="serene-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3C10.2 6.4 9.5 9.4 12 13.5C14.5 9.4 13.8 6.4 12 3Z"/>
+              <path d="M5.2 8.2C5.9 11.8 7.8 14.3 11.4 15.2C9.8 11.6 7.9 9.3 5.2 8.2Z" opacity="0.82"/>
+              <path d="M18.8 8.2C16.1 9.3 14.2 11.6 12.6 15.2C16.2 14.3 18.1 11.8 18.8 8.2Z" opacity="0.82"/>
+              <rect x="7" y="17.2" width="10" height="1.7" rx="0.85"/>
+            </svg>
+          </span>
+          <span class="serene-wordmark"><strong class="js-brand-short">ironpulse</strong><em>.ai</em></span>
+        </div>
+        <button type="button" class="circle-icon-btn" id="drawer-close" aria-label="Close navigation drawer">✕</button>
+      </div>
+
+      <nav class="drawer-nav" aria-label="Workspace Sections">
+        <button type="button" class="nav" data-view="dashboard" data-roles="ADMIN,RECEPTIONIST,TRAINER,MEMBER">
+          <span class="nav-txt">Dashboard</span>
+        </button>
+        <button type="button" class="nav" data-view="attendance" data-roles="ADMIN,RECEPTIONIST,TRAINER">
+          <span class="nav-txt">QR Floor Desk</span>
+          <span class="nav-count-pill js-inside-count">0</span>
+        </button>
+        <button type="button" class="nav" data-view="members" data-roles="ADMIN,RECEPTIONIST,TRAINER">
+          <span class="nav-txt">Members &amp; Passes</span>
+        </button>
+        <button type="button" class="nav" data-view="fees" data-roles="ADMIN,RECEPTIONIST">
+          <span class="nav-txt">Plans &amp; Billing</span>
+        </button>
+        <button type="button" class="nav" data-view="pt" data-roles="ADMIN,TRAINER">
+          <span class="nav-txt">Program &amp; PT</span>
+        </button>
+        <button type="button" class="nav" data-view="mypass" data-roles="MEMBER">
+          <span class="nav-txt">My QR Pass</span>
+        </button>
+        <button type="button" class="nav" data-view="progress" data-roles="MEMBER,TRAINER,ADMIN">
+          <span class="nav-txt">✦ AI Coach &amp; Lab</span>
+        </button>
+        <button type="button" class="nav" data-view="users" data-roles="ADMIN">
+          <span class="nav-txt">Team &amp; RBAC</span>
+        </button>
+        <button type="button" class="nav" data-view="settings" data-roles="ADMIN">
+          <span class="nav-txt">Gym Settings</span>
+        </button>
+      </nav>
+
+      <div class="drawer-bottom">
+        <button type="button" class="drawer-cta" id="cta-admit" data-act="admit" data-roles="ADMIN,RECEPTIONIST">
+          <span>＋ New Member Admission</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <button type="button" class="drawer-cta" id="cta-pt" data-go="pt" data-roles="TRAINER">
+          <span>⚡ Open Coach Program</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <button type="button" class="drawer-cta" id="cta-member-log" data-act="logprogress" data-roles="MEMBER">
+          <span>＋ Log Body &amp; Lift PR</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <div class="drawer-foot">
+          <strong id="foot-gym">IronPulse Fitness Club</strong>
+          <span>Rest API · RBAC Guarded</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ELEVATED ROUNDED ARCHITECTURAL WINDOW FRAME -->
+    <div class="serene-window">
+
+      <!-- TOP FLOATING PILL NAVIGATION BAR (EXACT REFERENCE MATCH) -->
+      <header class="serene-topbar">
+        <!-- Left: Burger (<1024px) + Brand Mark -->
+        <div class="stb-left">
+          <button type="button" id="burger" class="circle-icon-btn burger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h12M4 17h16"/>
+            </svg>
+          </button>
+
+          <a href="#dashboard" class="serene-brand" data-go="dashboard" aria-label="Go to Dashboard">
+            <span class="serene-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3C10.2 6.4 9.5 9.4 12 13.5C14.5 9.4 13.8 6.4 12 3Z"/>
+                <path d="M5.2 8.2C5.9 11.8 7.8 14.3 11.4 15.2C9.8 11.6 7.9 9.3 5.2 8.2Z" opacity="0.82"/>
+                <path d="M18.8 8.2C16.1 9.3 14.2 11.6 12.6 15.2C16.2 14.3 18.1 11.8 18.8 8.2Z" opacity="0.82"/>
+                <rect x="7" y="17.2" width="10" height="1.7" rx="0.85"/>
+              </svg>
+            </span>
+            <span class="serene-wordmark"><strong id="side-gym">ironpulse</strong><em>.ai</em></span>
+          </a>
+        </div>
+
+        <!-- Center: Floating Horizontal Pill Tabs -->
+        <nav class="stb-pills" aria-label="Primary Workspace Navigation">
+          <button type="button" class="nav pill-tab" data-view="dashboard" data-roles="ADMIN,RECEPTIONIST,TRAINER,MEMBER">
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="nav pill-tab" data-view="pt" data-roles="ADMIN,TRAINER">
+            <span>Program</span>
+          </button>
+          <button type="button" class="nav pill-tab" data-view="mypass" data-roles="MEMBER">
+            <span>Program &amp; Pass</span>
+          </button>
+          <button type="button" class="nav pill-tab" data-view="attendance" data-roles="ADMIN,RECEPTIONIST,TRAINER">
+            <span>QR Desk</span>
+            <span class="pill-count" id="nav-inside-count">0</span>
+          </button>
+          <button type="button" class="nav pill-tab" data-view="members" data-roles="ADMIN,RECEPTIONIST,TRAINER">
+            <span>Members</span>
+          </button>
+          <button type="button" class="nav pill-tab" data-view="fees" data-roles="ADMIN,RECEPTIONIST">
+            <span>Analytics &amp; Billing</span>
+          </button>
+          <button type="button" class="nav pill-tab" data-view="users" data-roles="ADMIN">
+            <span>History &amp; RBAC</span>
+          </button>
+          <button type="button" class="nav pill-tab ai-pill" data-view="progress" data-roles="MEMBER,TRAINER,ADMIN">
+            <svg viewBox="0 0 24 24" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.4L18.2 9l-4.4 1.8L12 15.2l-1.8-4.4L5.8 9l4.4-1.6L12 3z"/><path d="M19 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg>
+            <span>AI Coach</span>
+          </button>
+        </nav>
+
+        <!-- Right: Circular Action Cluster + Avatar -->
+        <div class="stb-right">
+          <button type="button" id="hdr-timer-pill" class="hdr-timer hide" data-go="progress" title="Active Rest Timer — Click to open">
+            <span class="timer-pulse"></span>
+            <span class="mono" id="hdr-timer-txt">01:00</span>
+          </button>
+
+          <!-- Hidden accessible live title & crowd hook for state sync -->
+          <span id="page-title" class="visually-hidden">Dashboard</span>
+          <span id="header-crowd-chip" class="visually-hidden"><i></i><span>Quiet · 0 Inside</span></span>
+
+          <!-- Search / Command Palette Trigger -->
+          <button type="button" class="circle-icon-btn" id="btn-cmd-open" title="Quick Search &amp; Command Palette (Ctrl+K)" aria-label="Search or run command">
+            <svg viewBox="0 0 24 24" width="16.5" height="16.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.8"/><path d="M20 20l-3.6-3.6"/></svg>
+          </button>
+
+          <!-- Notifications Bell -->
+          <div class="hdr-pop-wrap">
+            <button type="button" class="circle-icon-btn" id="btn-alerts" title="Notifications &amp; Renewal Alerts" aria-label="Notifications" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="16.5" height="16.5" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="alert-dot hide" id="alert-badge">0</span>
+            </button>
+            <div class="hdr-popover hide" id="alerts-pop" role="region" aria-label="Notifications panel"></div>
+          </div>
+
+          <!-- Live Cloud Sync Trigger (All Roles) -->
+          <button type="button" class="circle-icon-btn" id="btn-sync-now" title="Sync Workspace Data" aria-label="Sync workspace data">
+            <svg id="sync-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+          </button>
+
+          <!-- Gym Settings Trigger (ADMIN Only) -->
+          <button type="button" class="circle-icon-btn" id="btn-settings-gear" data-go="settings" data-roles="ADMIN" title="Gym Branding &amp; DB Settings" aria-label="Gym settings">
+            <svg viewBox="0 0 24 24" width="16.5" height="16.5" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0-4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+
+          <!-- User Profile Avatar & Account Menu -->
+          <div class="hdr-pop-wrap">
+            <button type="button" class="avatar-trigger-btn" id="btn-user-menu" aria-haspopup="true" aria-expanded="false" title="Account &amp; Workspace Status">
+              <span class="av" id="u-av">V</span>
+            </button>
+
+            <div class="hdr-popover user-pop hide" id="user-menu-pop" role="menu" aria-label="Account menu">
+              <div class="upop-head">
+                <div class="upop-title-row">
+                  <strong id="u-full-name">User</strong>
+                  <span id="u-role" class="role ADMIN">ADMIN</span>
+                </div>
+                <span class="visually-hidden" id="u-name">User</span>
+                <span class="upop-sub" id="crumb-role">ADMIN PORTAL</span>
+                <div class="clock-inline" id="clock" aria-live="off"></div>
+                <div class="upop-telemetry">
+                  <span class="pill-s" id="pill-sync"><b></b><span>Synced</span></span>
+                  <span class="pill-s" id="pill-api"><b></b><span>API 24ms</span></span>
+                  <span class="pill-s" id="pill-qr" data-roles="ADMIN,RECEPTIONIST,TRAINER"><b></b><span>QR Ready</span></span>
+                </div>
+              </div>
+              <div class="upop-actions">
+                <button type="button" class="user-menu-item" id="pop-sync-btn">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+                  <span>Force Sync Google Sheets</span>
+                </button>
+                <button type="button" class="user-menu-item" data-go="settings" data-roles="ADMIN">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>
+                  <span>Gym Branding &amp; DB Settings</span>
+                </button>
+                <button type="button" class="user-menu-item" data-act="switch">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg>
+                  <span>Switch Role / User</span>
+                </button>
+                <button type="button" class="user-menu-item danger" data-act="logout">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN SCROLLABLE WORKSPACE SURFACE -->
+      <div class="serene-scroll" id="workspace-scroll">
+        <main id="content" class="serene-content">
+          <section class="view view-dashboard" id="v-dashboard" aria-label="Executive and Biometric Dashboard"></section>
+          <section class="view" id="v-attendance" aria-label="Live Attendance and QR Desk"></section>
+          <section class="view" id="v-members" aria-label="Members Directory and Digital Passes"></section>
+          <section class="view" id="v-fees" aria-label="Membership Plans and Fee Receipts"></section>
+          <section class="view" id="v-pt" aria-label="Personal Training and Workout Plans"></section>
+          <section class="view" id="v-mypass" aria-label="My Digital QR Gym Pass and Fitness Portal"></section>
+          <section class="view" id="v-progress" aria-label="AI Coach and Athlete Fitness Lab"></section>
+          <section class="view" id="v-users" aria-label="Users, Staff, RBAC and Audit Logs"></section>
+          <section class="view" id="v-settings" aria-label="Gym Settings and Database Setup"></section>
+        </main>
+      </div>
+
+      <!-- MOBILE FLOATING BOTTOM PILL NAVIGATION DOCK -->
+      <nav id="mobile-bar" class="mobile-bar" aria-label="Mobile quick navigation">
+        <button type="button" class="m-nav" data-view="dashboard" data-roles="ADMIN,RECEPTIONIST,TRAINER,MEMBER">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="m-nav" data-view="pt" data-roles="TRAINER">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
+          <span>Program</span>
+        </button>
+        <button type="button" class="m-nav" data-view="attendance" data-roles="ADMIN,RECEPTIONIST,TRAINER">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+          <span>QR Desk</span>
+        </button>
+        <button type="button" class="m-nav" data-view="members" data-roles="ADMIN,RECEPTIONIST,TRAINER">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <span>Members</span>
+        </button>
+        <button type="button" class="m-nav" data-view="fees" data-roles="ADMIN,RECEPTIONIST">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>
+          <span>Billing</span>
+        </button>
+        <button type="button" class="m-nav" data-view="mypass" data-roles="MEMBER">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 8h4v4H7z"/></svg>
+          <span>Pass</span>
+        </button>
+        <button type="button" class="m-nav" data-view="progress" data-roles="MEMBER,TRAINER,ADMIN">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l1.8 4.4L18.2 9l-4.4 1.8L12 15.2l-1.8-4.4L5.8 9l4.4-1.6L12 3z"/></svg>
+          <span>AI Coach</span>
+        </button>
+        <button type="button" class="m-nav" id="mobile-more" aria-label="Open full navigation drawer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>More</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- ==================== ACCESSIBLE NATIVE MODAL DIALOG ==================== -->
+  <dialog id="modal" closedby="any" aria-labelledby="modal-title">
+    <div class="sheet">
+      <div class="sheet-h">
+        <h1 id="modal-title" class="modal-h">Dialog</h1>
+        <button type="button" class="circle-icon-btn" data-act="close" aria-label="Close dialog">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </dialog>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== STRICT PRINT TARGETS ==================== -->
+  <div id="print-fee-receipt" class="rcpt" aria-hidden="true"></div>
+  <div id="print-member-pass" aria-hidden="true"></div>
+
+</body>
+</html>
